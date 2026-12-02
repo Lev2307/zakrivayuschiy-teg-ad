@@ -9,3 +9,89 @@
 ✦ button__text — для обозначения текстового элемента внутри кнопки
 
 */
+@keyframes heart-grow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sparks-blink {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* По умолчанию: contour 0.1s 0s | core 0.3s 0.03s | main-body 0.3s 0s */
+.card__icon-button .heart .contour {
+  transition: fill 0.1s linear;
+}
+
+.card__icon-button .heart .core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
+
+.card__icon-button .heart .main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.card__icon-button .heart .sparks {
+  opacity: 0;
+}
+
+/* Наведение: core 0.3s 0s | main-body 0.3s 0.05s */
+.heart:hover .core {
+  transition: fill 0.3s linear;
+  fill: var(--main-color);
+}
+
+.heart:hover .main-body {
+  transition: fill 0.3s linear 0.05s;
+  fill: var(--main-color);
+}
+
+/* Активация: core 0.3s 0s | main-body 0.3s 0.05s */
+.card__icon-button:active .heart .core {
+  transition: fill 0.3s linear;
+  fill: var(--animation-fill-color);
+}
+
+.card__icon-button:active .heart .main-body {
+  transition: fill 0.3s linear 0.05s;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon {
+  transform-origin: center;
+}
+
+.like-icon.is-liked .heart {
+  animation: heart-grow 0.3s ease-in 0.1s 1;
+}
+
+.like-icon.is-liked .sparks {
+  animation: sparks-blink 0.3s ease-in 0.3s 1;
+}
+
+/* Выбор иконки: core 0.3s 0s | main-body 0.3s 0.05s | contour 0.3s 0.06s */
+.like-icon.is-liked .heart .main-body {
+    transition: fill 0.3s linear 0.05s;
+    fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .heart .core {
+    transition: fill 0.3s linear;
+    fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .heart  .contour {
+    transition: fill 0.3s linear 0.06s;
+    fill: var(--animation-fill-color);
+}
